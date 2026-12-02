@@ -1,0 +1,294 @@
+@import "tailwindcss";
+
+/*
+ * Imported by src/app/layout.tsx. Sole global stylesheet for the app (no duplicate theme CSS).
+ * No data schemas. User: "make the ui look professional and fluid like apple… looks like ai slop"
+ * Source: DESIGN.md (awesome-design-md Apple) + apple-design skill.
+ */
+@theme {
+  --color-bg: #050505;
+  --color-surface: #111111;
+  --color-surface-2: #1c1c1e;
+  --color-line: #2c2c2e;
+  --color-line-strong: #3a3a3c;
+  --color-fg: #f5f5f7;
+  --color-muted: #a1a1a6;
+  --color-faint: #6e6e73;
+  --color-gold: #ffc904;
+  --color-gold-deep: #c9a227;
+  --color-on-gold: #0a0906;
+  --color-gain: #ffc904;
+  --color-loss: #ff453a;
+  --color-warn: #ffd60a;
+  --color-info: #64d2ff;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-in-out: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --accent: var(--color-gold);
+  /* Mirrored from src/motion/tokens.ts — keep in sync */
+  --motion-ease-move: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --motion-ease-slide: cubic-bezier(0.32, 0.72, 0, 1);
+  --motion-duration-route-enter: 340ms;
+  --motion-duration-route-exit: 240ms;
+  --motion-duration-nav-icon: 180ms;
+  --motion-duration-nav-highlight: 320ms;
+  --motion-duration-stagger: 40ms;
+  --motion-duration-reveal: 320ms;
+  --motion-duration-reduced: 140ms;
+  --motion-distance-exit-y: -6px;
+  --motion-distance-enter-y: 8px;
+  --motion-scale-enter: 0.992;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  font-family: var(--font-mono);
+}
+
+.knight-atmosphere {
+  background:
+    radial-gradient(ellipse 70% 50% at 90% 0%, rgba(255, 201, 4, 0.06), transparent 55%),
+    linear-gradient(180deg, #0c0c0c 0%, #050505 100%);
+  border-color: var(--color-line);
+}
+
+.gold-glow { box-shadow: none; }
+.gold-text-glow { text-shadow: none; }
+
+.market-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+.market-card:hover {
+  background: var(--color-surface-2);
+  border-color: var(--color-line-strong);
+}
+
+.rail-active {
+  background: rgba(255, 201, 4, 0.08);
+  color: var(--color-gold);
+  box-shadow: inset 2px 0 0 var(--color-gold);
+}
+
+.rail-active-pill {
+  background: rgba(255, 201, 4, 0.08);
+  box-shadow: inset 2px 0 0 var(--color-gold);
+  pointer-events: none;
+}
+
+/* Animated glyphs — size via CSS; overflow visible for swing/rain/sparks/rays */
+.nav-item svg.nav-glyph,
+.icon-tile svg.nav-glyph,
+svg.nav-glyph {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  overflow: visible;
+  display: block;
+}
+.icon-tile {
+  overflow: visible;
+}
+
+.glass-rail {
+  background: rgba(8, 8, 8, 0.78);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+}
+
+/* Press on pointer-down: fast in, softer out (WWDC fluid interfaces). */
+.press {
+  transition:
+    transform 180ms var(--motion-ease-move),
+    background-color var(--motion-duration-nav-icon) var(--motion-ease-move),
+    opacity var(--motion-duration-nav-icon) var(--motion-ease-move),
+    color var(--motion-duration-nav-icon) var(--motion-ease-move),
+    filter 180ms var(--motion-ease-move);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.press:active:not(:disabled) {
+  transform: scale(0.97);
+  filter: brightness(0.96);
+  transition-duration: 45ms, var(--motion-duration-nav-icon), var(--motion-duration-nav-icon), var(--motion-duration-nav-icon), 45ms;
+}
+.press:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-gold) 70%, transparent);
+  outline-offset: 2px;
+}
+
+/* View Transitions — quiet crossfade + tiny rise (desk, not marketing splash) */
+@keyframes vt-page-out {
+  to {
+    opacity: 0;
+    transform: translateY(var(--motion-distance-exit-y)) scale(1);
+  }
+}
+@keyframes vt-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-distance-enter-y)) scale(var(--motion-scale-enter));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@supports (view-transition-name: none) {
+  ::view-transition-old(page-main) {
+    animation: vt-page-out var(--motion-duration-route-exit) var(--motion-ease-move) both;
+  }
+  ::view-transition-new(page-main) {
+    animation: vt-page-in var(--motion-duration-route-enter) var(--motion-ease-slide) both;
+  }
+  ::view-transition-group(page-main) {
+    animation-duration: var(--motion-duration-route-enter);
+    animation-timing-function: var(--motion-ease-slide);
+  }
+  ::view-transition-group(rail-active) {
+    animation-duration: var(--motion-duration-nav-highlight);
+    animation-timing-function: var(--motion-ease-move);
+  }
+}
+
+/* Soft page layer: stable height + isolate paint during VT / stagger */
+.page-vt-root,
+.page-motion-root {
+  min-height: 40vh;
+  isolation: isolate;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.overflow-x-auto,
+.overflow-auto {
+  position: relative;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes shimmer {
+  from { opacity: 0.45; }
+  to { opacity: 0.8; }
+}
+.skeleton {
+  background: var(--color-surface-2);
+  border-radius: 10px;
+  animation: shimmer 900ms ease-in-out infinite alternate;
+}
+
+.brand-search-gold {
+  filter: brightness(0) saturate(100%) invert(76%) sepia(84%) saturate(1200%) hue-rotate(2deg) brightness(104%) contrast(104%);
+}
+
+/* LIVE ticker: flash + pulse (transform/opacity only). Spec: LIVE_TICKER.md */
+@keyframes live-flash-up-kf {
+  0% { opacity: 1; transform: translateY(0); }
+  35% { opacity: 0.55; transform: translateY(-1px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes live-flash-down-kf {
+  0% { opacity: 1; transform: translateY(0); }
+  35% { opacity: 0.55; transform: translateY(1px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes live-dot-pulse-kf {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+.live-flash-up {
+  color: var(--color-gain);
+  animation: live-flash-up-kf 400ms var(--ease-out);
+}
+.live-flash-down {
+  color: var(--color-loss);
+  animation: live-flash-down-kf 400ms var(--ease-out);
+}
+.live-dot-pulse {
+  animation: live-dot-pulse-kf 1.4s var(--ease-in-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-route-enter: var(--motion-duration-reduced);
+    --motion-duration-route-exit: var(--motion-duration-reduced);
+    --motion-duration-nav-highlight: var(--motion-duration-reduced);
+    --motion-duration-reveal: var(--motion-duration-reduced);
+    --motion-distance-exit-y: 0px;
+    --motion-distance-enter-y: 0px;
+    --motion-scale-enter: 1;
+  }
+  .press:active:not(:disabled) {
+    transform: none;
+  }
+  .live-flash-up,
+  .live-flash-down,
+  .live-dot-pulse {
+    animation: none !important;
+  }
+  @supports (view-transition-name: none) {
+    ::view-transition-old(page-main),
+    ::view-transition-new(page-main) {
+      animation: vt-fade var(--motion-duration-reduced) var(--motion-ease-move) both;
+    }
+  }
+  @keyframes vt-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  ::view-transition-old(page-main) {
+    animation-name: vt-fade-out;
+  }
+  @keyframes vt-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+}

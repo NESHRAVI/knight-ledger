@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/* Aurum design tokens. Black and UCF-style gold, with separate gain and loss colors so P/L
+   never depends on the brand color. Source of truth: design-system/aurum/MASTER.md
+   (UI/UX Pro Max "fintech dashboard" output) with the gold-and-black override in
+   design-system/aurum/pages/theme-gold.md. */
+@theme {
+  --color-bg: #000000;
+  --color-surface: #0e0e0e;
+  --color-surface-2: #161616;
+  --color-surface-3: #1f1f1f;
+  --color-line: #262626;
+  --color-text: #ffffff;
+  --color-muted: #a3a3a3;
+  --color-faint: #6b6b6b;
+  --color-gold: #ffc904;
+  --color-gold-soft: #b7a57a;
+  --color-gold-ink: #1a1400;
+  --color-gain: #00c805;
+  --color-loss: #ff5000;
+
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.01em;
+}
+
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+/* Press-down feedback: on pointer-down, instant, small (apple-design §1). */
+.press {
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, opacity 150ms ease;
+  touch-action: manipulation;
+  cursor: pointer;
+  user-select: none;
+}
+.press:active {
+  transform: scale(0.97);
+  transition-duration: 80ms;
+}
+.press-soft:active {
+  transform: scale(0.985);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Translucent chrome over scrolling content (apple-design §12). */
+.material {
+  background: rgba(10, 10, 10, 0.72);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+}
+
+.hairline {
+  border-color: var(--color-line);
+}
+
+.scroll-x {
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.field {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--color-text);
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 150ms ease;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-gold);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #141414 0%, #1d1d1d 50%, #141414 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 8px;
+}
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press,
+  .press:active {
+    transition: none;
+    transform: none;
+  }
+  .skeleton {
+    animation: none;
+  }
+}

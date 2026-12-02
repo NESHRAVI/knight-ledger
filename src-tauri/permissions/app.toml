@@ -1,0 +1,16 @@
+[[permission]]
+identifier = "allow-app-data"
+description = "Read and write Knight Ledger app data, secrets, and desktop helpers."
+commands.allow = [
+  "read_json_file",
+  "write_json_file",
+  "data_dir_path",
+  "get_secret",
+  "set_secret",
+  "delete_secret",
+  "list_secret_keys",
+  "get_launch_at_startup",
+  "set_launch_at_startup",
+  "get_server_base",
+  "is_desktop",
+]

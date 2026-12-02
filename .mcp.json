@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "yfinance": {
+      "command": "uvx",
+      "args": ["yfinance-market-mcp"]
+    },
+    "robinhood": {
+      "type": "http",
+      "url": "https://agent.robinhood.com/mcp/trading"
+    },
+    "open-stocks": {
+      "command": "uvx",
+      "args": ["open-stocks-mcp"]
+    }
+  }
+}
